@@ -6,56 +6,116 @@
 <title>GE Cafe Range Fault · Shared Space</title>
 <link rel="stylesheet" href="/assets/pico.min.css">
 <style>
-/* Project title tile on the hub */
-a.tile { display: block; }
-a.tile { background: var(--pico-card-background-color);
-  padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
-  border-radius: var(--pico-border-radius);
-  transition: transform .08s ease, box-shadow .12s ease; }
-a.tile:active { transform: scale(.99); }
-a.tile .title { font-size: 1.05rem; font-weight: 600; }
-a.tile .title .arrow { margin-left: auto; opacity: .5; }
-a.tile .about { display: block; margin-top: .35rem;
-  color: var(--pico-muted-color); font-size: .88rem; }
-a.tile .row { display: block; margin-top: .5rem; }
+:root { --tile-radius: 16px; }
 
-/* Status pill */
-.pill { display: inline-block; font-size: .72rem; font-weight: 600;
-  padding: 2px 9px; border-radius: 999px; color: #fff; vertical-align: middle; }
-.pill.active  { background: #2f9e69; }
-.pill.ongoing { background: #2f9e69; }
-.pill.parked  { background: #c9a227; }
-.pill.done    { background: #6c7686; }
+body { padding: 2.5rem 0 3.5rem; }
+.container { max-width: 1080px; }
 
-/* Tags use a muted, non-accent pill */
-.tag { display: inline-block; font-size: .7rem; font-weight: 600;
-  padding: 1px 8px; border-radius: 999px; vertical-align: middle;
-  background: var(--pico-secondary-background);
+/* ---------- Hero ---------- */
+.hero { margin-bottom: 1.6rem; }
+.hero h1 { margin: 0 0 .15rem; font-size: 2rem; letter-spacing: -.02em; }
+.hero p.meta { margin: 0; color: var(--pico-muted-color); font-size: .92rem; }
+.hero .stat { color: var(--pico-color); font-weight: 600; }
+
+/* ---------- Filter bar (segmented pill group) ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.4rem; }
+.filters button {
+  font: inherit; font-size: .86rem; font-weight: 500; cursor: pointer;
+  padding: .42rem .95rem; border-radius: 999px;
+  border: 1px solid var(--pico-muted-border-color);
+  background: var(--pico-card-background-color); color: var(--pico-color);
+  transition: border-color .12s ease, background .12s ease, color .12s ease;
+}
+.filters button:hover { border-color: var(--pico-primary); }
+.filters button.active {
+  background: var(--pico-primary); border-color: var(--pico-primary);
+  color: var(--pico-primary-inverse); font-weight: 600;
+}
+.filters button .count { opacity: .75; font-weight: 500; margin-left: .1rem; }
+
+/* ---------- Project card grid ---------- */
+.tilegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 1rem; }
+.panel h2.panel-title { font-size: 1.05rem; color: var(--pico-muted-color);
+  font-weight: 600; margin: 0 0 .9rem; text-transform: none; }
+
+.card {
+  position: relative; display: flex; flex-direction: column; gap: .55rem;
+  min-height: 150px; padding: 1.15rem 1.25rem;
+  background: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color); border-radius: var(--tile-radius);
+  text-decoration: none; color: inherit;
+  transition: transform .14s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover { transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.12); border-color: var(--pico-primary); }
+.card:active { transform: translateY(-1px); }
+
+.card .card-head { display: flex; align-items: center; gap: .5rem; }
+.card .card-title { font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
+.card .card-title .arrow { margin-left: auto; opacity: 0; transition: opacity .12s ease;
+  color: var(--pico-primary); font-size: 1.1rem; }
+.card:hover .card-title .arrow { opacity: 1; }
+
+.card .about { flex: 1; color: var(--pico-muted-color); font-size: .84rem;
+  line-height: 1.45; margin: 0; }
+.card .foot { display: flex; align-items: center; justify-content: space-between;
+  gap: .5rem; flex-wrap: wrap; }
+.card .updated { font-size: .74rem; color: var(--pico-muted-color); white-space: nowrap; }
+
+/* Dim done cards so the active/ongoing ones pop */
+.card[data-status="done"] { opacity: .72; }
+
+/* ---------- Status pill ---------- */
+.pill { display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .68rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
+  padding: .15rem .55rem; border-radius: 999px; line-height: 1.4; }
+.pill::before { content: ""; width: .42em; height: .42em; border-radius: 50%;
+  background: currentColor; }
+@supports not (selector(::before)) { .pill::before { display: none; } }
+.pill.active  { background: rgba(47,165,115,.16); color: #1f8a55; }
+.pill.ongoing { background: rgba(59,130,212,.16); color: #2563b6; }
+.pill.parked  { background: rgba(201,162,39,.18); color: #96780f; }
+.pill.done    { background: rgba(122,134,153,.18); color: #5f6b7c; }
+[data-theme="dark"] .pill.active  { color: #4fd08c; }
+[data-theme="dark"] .pill.ongoing { color: #6ba8f0; }
+[data-theme="dark"] .pill.parked  { color: #e3c14f; }
+[data-theme="dark"] .pill.done    { color: #a6b0bf; }
+
+/* ---------- Tag chips ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.tag { font-size: .7rem; font-weight: 500; padding: .08rem .5rem;
+  border-radius: 999px; background: var(--pico-secondary-background);
   color: var(--pico-secondary-inverse); }
 
-/* Status filter toolbar */
-.filters { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-.filters button { padding: .32rem .8rem; font-size: .82rem; cursor: pointer;
-  border: 1px solid var(--pico-muted-border-color); background: transparent;
-  color: var(--pico-color); border-radius: var(--pico-border-radius); }
-.filters button:hover { border-color: var(--pico-primary); }
-.filters button.active { background: var(--pico-primary);
-  border-color: var(--pico-primary); color: var(--pico-primary-inverse);
-  font-weight: 600; }
+/* ---------- What's next ---------- */
+.whats-next { margin: 0 0 1.8rem; }
+.whats-next > h2 { display: flex; align-items: baseline; gap: .5rem;
+  font-size: 1.15rem; margin: 0 0 .8rem; }
+.whats-next > h2 .sub { font-size: .82rem; font-weight: 400; color: var(--pico-muted-color); }
+.whats-next-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; }
+.next-card { background: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color); border-radius: var(--tile-radius);
+  padding: 1rem 1.15rem; }
+.next-card h3 { margin: 0 0 .55rem; font-size: .98rem; }
+.next-card h3 a { text-decoration: none; color: inherit; }
+.next-card h3 a:hover { color: var(--pico-primary); }
+.next-card ul { margin: 0; padding-left: 0; list-style: none; }
+.next-card li { font-size: .84rem; line-height: 1.5; padding: .28rem 0 .28rem 1.5rem;
+  position: relative; color: var(--pico-color); border-top: 1px solid var(--pico-card-border-color); }
+.next-card li:first-child { border-top: 0; }
+.next-card li::before { content: "☐"; position: absolute; left: 0; top: .26rem;
+  color: var(--pico-primary); font-size: .95rem; }
 
-/* Dim tiles for done projects kept in the "All" view */
-a.tile[data-status="done"] { opacity: .72; }
-a[data-status="parked"] .pill.parked { background: #c9a227; }
+/* ---------- Footer ---------- */
+.sf-footer { margin-top: 3rem; text-align: center; color: var(--pico-muted-color); font-size: .8rem; }
 </style>
 </head><body>
 <main class="container">
 <p><a href="/">&larr; All projects</a></p>
 <article>
-  <h1 style="margin:.25rem 0 .1rem">GE Cafe Range Fault
-    <span class="pill ongoing" style="margin-left:.4rem;font-size:.78rem">ongoing</span>
-  </h1>
-  <p style="margin:0;color:var(--pico-muted-color);font-size:.85rem">
-    <span class='tag'>[appliance</span> <span class='tag'>GE</span> <span class='tag'>diagnosis]</span> <span style="margin-left:.35rem">updated 2026-11-28</span>
+  <h1 style="margin:.25rem 0 .15rem">GE Cafe Range Fault <span class="pill ongoing">Ongoing</span></h1>
+  <p style="margin:0 0 .5rem;color:var(--pico-muted-color);font-size:.85rem">
+    <span class="tags"><span class='tag'>appliance</span> <span class='tag'>GE</span> <span class='tag'>diagnosis</span> </span><span style="margin-left:.4rem">updated 2026-11-28</span>
   </p>
 </article>
 <h3>What it is</h3>
@@ -81,8 +141,8 @@ a[data-status="parked"] .pill.parked { background: #c9a227; }
 <ul>
 <li>2026-11-28 — Filed into shared space as an ongoing project (recurring thread).</li>
 </ul>
-<div class="footer" style="margin-top:2.5rem;text-align:center;color:var(--pico-muted-color);font-size:.8rem">
-  Shared space · generated Nov 28 2026, 07:29 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
+<div class="sf-footer">
+  Shared space · generated Nov 28 2026, 07:34 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
 </div>
 </main>
 </body></html>
