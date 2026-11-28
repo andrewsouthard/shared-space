@@ -32,13 +32,62 @@ a.tile .row { display: block; margin-top: .5rem; }
   padding: 1px 8px; border-radius: 999px; vertical-align: middle;
   background: var(--pico-secondary-background);
   color: var(--pico-secondary-inverse); }
+
+/* Status filter toolbar */
+.filters { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.filters button { padding: .32rem .8rem; font-size: .82rem; cursor: pointer;
+  border: 1px solid var(--pico-muted-border-color); background: transparent;
+  color: var(--pico-color); border-radius: var(--pico-border-radius); }
+.filters button:hover { border-color: var(--pico-primary); }
+.filters button.active { background: var(--pico-primary);
+  border-color: var(--pico-primary); color: var(--pico-primary-inverse);
+  font-weight: 600; }
+
+/* Dim tiles for done projects kept in the "All" view */
+a.tile[data-status="done"] { opacity: .72; }
+a[data-status="parked"] .pill.parked { background: #c9a227; }
 </style>
 </head><body>
 <main class="container">
 <h1 style="margin-bottom:.25rem">Shared Space</h1>
-<p style="color:var(--pico-muted-color);margin-bottom:1.5rem">Updated Nov 28 2026, 06:42 AM · 20 project(s) · tap one to open it</p>
+<p style="color:var(--pico-muted-color);margin-bottom:1.25rem">Updated Nov 28 2026, 06:56 AM · 20 project(s) · tap one to open it</p>
 
-  <a class="tile" href="/shared-space/">
+
+<section id="whats-next">
+  <h2 style="margin-top:1.5rem">What's next</h2>
+  <article>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/shared-space/" style="text-decoration:none">Shared Space<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Confirm hub renders/loads on Andrew&#x27;s phone now that ufw allows port 8800</li><li>☐ Possibly expose outward via Cloudflare (Andrew to decide if he wants away-from-home access)</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/andrewsouthard-com/" style="text-decoration:none">andrewsouthard.com<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Next content/section update as needed</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/atproto-bookmarks/" style="text-decoration:none">ATProto Bookmarks<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Decide which PDSes users join (self-hosted only vs any)</li><li>☐ Confirm prod origin before generating OAuth client metadata/JWKS</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/bud/" style="text-decoration:none">Hermes Companion (bud)<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ ESP32 firmware + gateway bring-up</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/finite/" style="text-decoration:none">finite (Expo app)<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Confirm app scope/next milestone with Andrew</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/ge-cafe-range/" style="text-decoration:none">GE Cafe Range Fault<span class='pill ongoing' style='margin-left:.3rem;font-size:.68rem'>ongoing</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Suspect WB17T10011 terminal block — inspect/replace next</li><li>☐ Reproduce failure on demand to narrow the failing assembly</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/omarchy-air/" style="text-decoration:none">Omarchy MacBook Air<span class='pill ongoing' style='margin-left:.3rem;font-size:.68rem'>ongoing</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Finish Omarchy install + daily-driver config</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/pi-home-server/" style="text-decoration:none">Pi Home Server<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Keep services patched + healthy (hermes-webui, Jellyfin, HA)</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/picomq-streams/" style="text-decoration:none">PicoMQ Streams on Cloudflare<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Re-run <code>npm run smoke</code> against <code>wrangler dev</code> to re-verify post-auth/validation changes</li><li>☐ Design A: WASM-port <code>s3stream</code> into a DO; compaction; schema/connectors</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/thoreau-journals/" style="text-decoration:none">Thoreau Journals<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Complete authoritative DB from Walden Woods PDFs</li><li>☐ Keep daily RSS feed running</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/tristore/" style="text-decoration:none">tristore<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Not yet run against real AWS S3 / R2 / GCS (tested on moto / local S3 only)</li></ul>
+  <h4 style="margin:.7rem 0 .2rem"><a href="/url-archiver/" style="text-decoration:none">URL Archiver<span class='pill active' style='margin-left:.3rem;font-size:.68rem'>active</span></a></h4>
+  <ul style="margin:0 0 0 .2rem"><li>☐ Phase 2: producer Worker + bookmarklet/PWA phone save front-end</li><li>☐ Notifications (email/push) on results (not built yet)</li></ul></article>
+</section>
+
+<div id="filters" class="filters" role="group" style="margin:1.25rem 0 .5rem">
+  <button type="button" data-status="all">All</button>
+  <button type='button' data-status='active' aria-pressed="true">Active</button><button type='button' data-status='ongoing'>Ongoing</button><button type='button' data-status='parked'>Parked</button><button type='button' data-status='done'>Done</button>
+</div>
+<section class="panel" data-status="all" hidden><h2 style="margin-top:.25rem">All <span class="count" style="color:var(--pico-muted-color);font-size:.9rem;font-weight:400">(20)</span></h2>
+  <a class="tile" href="/shared-space/" data-status="active">
     <span class="title">Shared Space
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -46,8 +95,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">The browsable project hub Andrew uses so conversations and assets don&#x27;t get</span>
     <span class="row"><span class='tag'>[shared-space</span> <span class='tag'>browse</span> <span class='tag'>hub</span> <span class='tag'>projects]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-10-22</span></span>
   </a>
-
-  <a class="tile" href="/andrewsouthard-com/">
+  <a class="tile" href="/andrewsouthard-com/" data-status="active">
     <span class="title">andrewsouthard.com
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -55,8 +103,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Andrew&#x27;s personal website: Cloudflare Pages, Web Components, with a static build. The main</span>
     <span class="row"><span class='tag'>[website</span> <span class='tag'>cloudflare-pages</span> <span class='tag'>web-components</span> <span class='tag'>personal]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/atproto-bookmarks/">
+  <a class="tile" href="/atproto-bookmarks/" data-status="active">
     <span class="title">ATProto Bookmarks
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -64,8 +111,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A serverless bookmark app where users log in with their ATProto identity and read/write</span>
     <span class="row"><span class='tag'>[bluesky</span> <span class='tag'>atproto</span> <span class='tag'>workers</span> <span class='tag'>durable-objects</span> <span class='tag'>cloudflare]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/bluesky-pds/">
+  <a class="tile" href="/bluesky-pds/" data-status="active">
     <span class="title">Bluesky PDS
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -73,8 +119,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Andrew&#x27;s self-hosted Bluesky Personal Data Server. Runs Cirrus PDS at</span>
     <span class="row"><span class='tag'>[bluesky</span> <span class='tag'>atproto</span> <span class='tag'>pds</span> <span class='tag'>fediverse]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/bud/">
+  <a class="tile" href="/bud/" data-status="active">
     <span class="title">Hermes Companion (bud)
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -82,8 +127,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A self-hosted, wrist-worn voice companion using the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2.</span>
     <span class="row"><span class='tag'>[esp32</span> <span class='tag'>voice</span> <span class='tag'>iot</span> <span class='tag'>firmware</span> <span class='tag'>gateway]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/finite/">
+  <a class="tile" href="/finite/" data-status="active">
     <span class="title">finite (Expo app)
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -91,8 +135,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A React Native / Expo app (Android + iOS). In `~/repos/finite`.</span>
     <span class="row"><span class='tag'>[expo</span> <span class='tag'>react-native</span> <span class='tag'>ios]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/ge-cafe-range/">
+  <a class="tile" href="/ge-cafe-range/" data-status="ongoing">
     <span class="title">GE Cafe Range Fault
       <span class="pill ongoing" style="margin-left:.4rem">ongoing</span>
       <span class="arrow">›</span>
@@ -100,8 +143,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Diagnosing a recurring intermittent fault on Andrew&#x27;s GE Cafe induction range</span>
     <span class="row"><span class='tag'>[appliance</span> <span class='tag'>GE</span> <span class='tag'>diagnosis]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/longhorn-tree-service/">
+  <a class="tile" href="/longhorn-tree-service/" data-status="active">
     <span class="title">Longhorn Tree Service
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -109,8 +151,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A self-contained, offline-capable one-page site rebuilt for a friend whose tree-service company</span>
     <span class="row"><span class='tag'>[website</span> <span class='tag'>wayback</span> <span class='tag'>cloudflare-pages</span> <span class='tag'>recovery]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/omarchy-air/">
+  <a class="tile" href="/omarchy-air/" data-status="ongoing">
     <span class="title">Omarchy MacBook Air
       <span class="pill ongoing" style="margin-left:.4rem">ongoing</span>
       <span class="arrow">›</span>
@@ -118,8 +159,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Setting up Andrew&#x27;s 2012 Intel MacBook Air as a daily driver running Omarchy —</span>
     <span class="row"><span class='tag'>[omarchy</span> <span class='tag'>macbook</span> <span class='tag'>linux</span> <span class='tag'>daily-driver]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/pi-home-server/">
+  <a class="tile" href="/pi-home-server/" data-status="active">
     <span class="title">Pi Home Server
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -127,8 +167,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Andrew&#x27;s Raspberry Pi homelab: media, automation, and the Hermes/WebUI stack that</span>
     <span class="row"><span class='tag'>[homelab</span> <span class='tag'>raspberry-pi</span> <span class='tag'>jellyfin</span> <span class='tag'>home-assistant</span> <span class='tag'>hermes]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/picomq-streams/">
+  <a class="tile" href="/picomq-streams/" data-status="active">
     <span class="title">PicoMQ Streams on Cloudflare
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -136,8 +175,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A PicoMQ-style durable streams implementation on Cloudflare **Workers + R2 only** — no D1, no</span>
     <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>workers</span> <span class='tag'>r2</span> <span class='tag'>streams</span> <span class='tag'>picomq]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/rollerblade/">
+  <a class="tile" href="/rollerblade/" data-status="active">
     <span class="title">Rollerblade Backups
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -145,8 +183,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Automated backup of Andrew&#x27;s Mac home directory to Cloudflare R2 via restic,</span>
     <span class="row"><span class='tag'>[backup</span> <span class='tag'>restic</span> <span class='tag'>r2</span> <span class='tag'>mac]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/singlefile-pwa/">
+  <a class="tile" href="/singlefile-pwa/" data-status="active">
     <span class="title">SingleFile PWA
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -154,8 +191,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A pure client-side PWA that saves web pages as single-file HTML archives using SingleFile core,</span>
     <span class="row"><span class='tag'>[pwa</span> <span class='tag'>singlefile</span> <span class='tag'>archiving</span> <span class='tag'>service-worker]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/thoreau-journals/">
+  <a class="tile" href="/thoreau-journals/" data-status="active">
     <span class="title">Thoreau Journals
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -163,8 +199,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">An authoritative, date-accurate database of Henry David Thoreau&#x27;s journal entries (1837–1861)</span>
     <span class="row"><span class='tag'>[thoreau</span> <span class='tag'>database</span> <span class='tag'>rss</span> <span class='tag'>walden]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/transcribe-text/">
+  <a class="tile" href="/transcribe-text/" data-status="active">
     <span class="title">Transcribe-Text Worker
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -172,8 +207,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Cloudflare Email Worker: email a voice memo to **transcribe@andrewsouthard.com** → Mistral</span>
     <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>email</span> <span class='tag'>transcription</span> <span class='tag'>voxtral</span> <span class='tag'>resend]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/tristore/">
+  <a class="tile" href="/tristore/" data-status="active">
     <span class="title">tristore
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -181,8 +215,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A triple store with Datalog-style queries whose only durable state is an object-storage bucket</span>
     <span class="row"><span class='tag'>[rust</span> <span class='tag'>database</span> <span class='tag'>triplestore</span> <span class='tag'>s3</span> <span class='tag'>datalog]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/url-archiver/">
+  <a class="tile" href="/url-archiver/" data-status="active">
     <span class="title">URL Archiver
       <span class="pill active" style="margin-left:.4rem">active</span>
       <span class="arrow">›</span>
@@ -190,8 +223,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">Always-on service on the media Pi: takes a URL from a Cloudflare queue, classifies it,</span>
     <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>queues</span> <span class='tag'>rpi</span> <span class='tag'>yt-dlp</span> <span class='tag'>archivebox</span> <span class='tag'>archiving]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/flight-tracker/">
+  <a class="tile" href="/flight-tracker/" data-status="parked">
     <span class="title">Flight Tracker
       <span class="pill parked" style="margin-left:.4rem">parked</span>
       <span class="arrow">›</span>
@@ -199,8 +231,7 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A small flight-tracking page (app.js/index.html + server.py) started as an experiment.</span>
     <span class="row"><span class='tag'>[flights</span> <span class='tag'>html</span> <span class='tag'>python]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
-
-  <a class="tile" href="/talorys/">
+  <a class="tile" href="/talorys/" data-status="parked">
     <span class="title">Talorys
       <span class="pill parked" style="margin-left:.4rem">parked</span>
       <span class="arrow">›</span>
@@ -208,8 +239,183 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">A Cloudflare deployment scaffold (`create-talorys`) with an Agent Worker + Pages web UI.</span>
     <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>agent</span> <span class='tag'>deployment]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
+  <a class="tile" href="/utmost-for-his-highest/" data-status="done">
+    <span class="title">My Utmost for His Highest
+      <span class="pill done" style="margin-left:.4rem">done</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">All 366 daily devotionals from Oswald Chambers&#x27; *My Utmost for His Highest* (original 1927</span>
+    <span class="row"><span class='tag'>[dataset</span> <span class='tag'>oswald-chambers</span> <span class='tag'>json</span> <span class='tag'>devotionals]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a></section>
 
-  <a class="tile" href="/utmost-for-his-highest/">
+<section class="panel" data-status="active" hidden>
+  <h2 style="margin-top:.25rem;text-transform:capitalize">active <span class="count" style="color:var(--pico-muted-color);font-size:.9rem;font-weight:400">(15)</span></h2>
+  
+  <a class="tile" href="/shared-space/" data-status="active">
+    <span class="title">Shared Space
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">The browsable project hub Andrew uses so conversations and assets don&#x27;t get</span>
+    <span class="row"><span class='tag'>[shared-space</span> <span class='tag'>browse</span> <span class='tag'>hub</span> <span class='tag'>projects]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-10-22</span></span>
+  </a>
+  <a class="tile" href="/andrewsouthard-com/" data-status="active">
+    <span class="title">andrewsouthard.com
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Andrew&#x27;s personal website: Cloudflare Pages, Web Components, with a static build. The main</span>
+    <span class="row"><span class='tag'>[website</span> <span class='tag'>cloudflare-pages</span> <span class='tag'>web-components</span> <span class='tag'>personal]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/atproto-bookmarks/" data-status="active">
+    <span class="title">ATProto Bookmarks
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A serverless bookmark app where users log in with their ATProto identity and read/write</span>
+    <span class="row"><span class='tag'>[bluesky</span> <span class='tag'>atproto</span> <span class='tag'>workers</span> <span class='tag'>durable-objects</span> <span class='tag'>cloudflare]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/bluesky-pds/" data-status="active">
+    <span class="title">Bluesky PDS
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Andrew&#x27;s self-hosted Bluesky Personal Data Server. Runs Cirrus PDS at</span>
+    <span class="row"><span class='tag'>[bluesky</span> <span class='tag'>atproto</span> <span class='tag'>pds</span> <span class='tag'>fediverse]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/bud/" data-status="active">
+    <span class="title">Hermes Companion (bud)
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A self-hosted, wrist-worn voice companion using the Waveshare ESP32-S3-Touch-AMOLED-1.8 V2.</span>
+    <span class="row"><span class='tag'>[esp32</span> <span class='tag'>voice</span> <span class='tag'>iot</span> <span class='tag'>firmware</span> <span class='tag'>gateway]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/finite/" data-status="active">
+    <span class="title">finite (Expo app)
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A React Native / Expo app (Android + iOS). In `~/repos/finite`.</span>
+    <span class="row"><span class='tag'>[expo</span> <span class='tag'>react-native</span> <span class='tag'>ios]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/longhorn-tree-service/" data-status="active">
+    <span class="title">Longhorn Tree Service
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A self-contained, offline-capable one-page site rebuilt for a friend whose tree-service company</span>
+    <span class="row"><span class='tag'>[website</span> <span class='tag'>wayback</span> <span class='tag'>cloudflare-pages</span> <span class='tag'>recovery]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/pi-home-server/" data-status="active">
+    <span class="title">Pi Home Server
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Andrew&#x27;s Raspberry Pi homelab: media, automation, and the Hermes/WebUI stack that</span>
+    <span class="row"><span class='tag'>[homelab</span> <span class='tag'>raspberry-pi</span> <span class='tag'>jellyfin</span> <span class='tag'>home-assistant</span> <span class='tag'>hermes]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/picomq-streams/" data-status="active">
+    <span class="title">PicoMQ Streams on Cloudflare
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A PicoMQ-style durable streams implementation on Cloudflare **Workers + R2 only** — no D1, no</span>
+    <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>workers</span> <span class='tag'>r2</span> <span class='tag'>streams</span> <span class='tag'>picomq]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/rollerblade/" data-status="active">
+    <span class="title">Rollerblade Backups
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Automated backup of Andrew&#x27;s Mac home directory to Cloudflare R2 via restic,</span>
+    <span class="row"><span class='tag'>[backup</span> <span class='tag'>restic</span> <span class='tag'>r2</span> <span class='tag'>mac]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/singlefile-pwa/" data-status="active">
+    <span class="title">SingleFile PWA
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A pure client-side PWA that saves web pages as single-file HTML archives using SingleFile core,</span>
+    <span class="row"><span class='tag'>[pwa</span> <span class='tag'>singlefile</span> <span class='tag'>archiving</span> <span class='tag'>service-worker]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/thoreau-journals/" data-status="active">
+    <span class="title">Thoreau Journals
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">An authoritative, date-accurate database of Henry David Thoreau&#x27;s journal entries (1837–1861)</span>
+    <span class="row"><span class='tag'>[thoreau</span> <span class='tag'>database</span> <span class='tag'>rss</span> <span class='tag'>walden]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/transcribe-text/" data-status="active">
+    <span class="title">Transcribe-Text Worker
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Cloudflare Email Worker: email a voice memo to **transcribe@andrewsouthard.com** → Mistral</span>
+    <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>email</span> <span class='tag'>transcription</span> <span class='tag'>voxtral</span> <span class='tag'>resend]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/tristore/" data-status="active">
+    <span class="title">tristore
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A triple store with Datalog-style queries whose only durable state is an object-storage bucket</span>
+    <span class="row"><span class='tag'>[rust</span> <span class='tag'>database</span> <span class='tag'>triplestore</span> <span class='tag'>s3</span> <span class='tag'>datalog]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/url-archiver/" data-status="active">
+    <span class="title">URL Archiver
+      <span class="pill active" style="margin-left:.4rem">active</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Always-on service on the media Pi: takes a URL from a Cloudflare queue, classifies it,</span>
+    <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>queues</span> <span class='tag'>rpi</span> <span class='tag'>yt-dlp</span> <span class='tag'>archivebox</span> <span class='tag'>archiving]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+</section>
+<section class="panel" data-status="ongoing" hidden>
+  <h2 style="margin-top:.25rem;text-transform:capitalize">ongoing <span class="count" style="color:var(--pico-muted-color);font-size:.9rem;font-weight:400">(2)</span></h2>
+  
+  <a class="tile" href="/ge-cafe-range/" data-status="ongoing">
+    <span class="title">GE Cafe Range Fault
+      <span class="pill ongoing" style="margin-left:.4rem">ongoing</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Diagnosing a recurring intermittent fault on Andrew&#x27;s GE Cafe induction range</span>
+    <span class="row"><span class='tag'>[appliance</span> <span class='tag'>GE</span> <span class='tag'>diagnosis]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/omarchy-air/" data-status="ongoing">
+    <span class="title">Omarchy MacBook Air
+      <span class="pill ongoing" style="margin-left:.4rem">ongoing</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">Setting up Andrew&#x27;s 2012 Intel MacBook Air as a daily driver running Omarchy —</span>
+    <span class="row"><span class='tag'>[omarchy</span> <span class='tag'>macbook</span> <span class='tag'>linux</span> <span class='tag'>daily-driver]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+</section>
+<section class="panel" data-status="parked" hidden>
+  <h2 style="margin-top:.25rem;text-transform:capitalize">parked <span class="count" style="color:var(--pico-muted-color);font-size:.9rem;font-weight:400">(2)</span></h2>
+  
+  <a class="tile" href="/flight-tracker/" data-status="parked">
+    <span class="title">Flight Tracker
+      <span class="pill parked" style="margin-left:.4rem">parked</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A small flight-tracking page (app.js/index.html + server.py) started as an experiment.</span>
+    <span class="row"><span class='tag'>[flights</span> <span class='tag'>html</span> <span class='tag'>python]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+  <a class="tile" href="/talorys/" data-status="parked">
+    <span class="title">Talorys
+      <span class="pill parked" style="margin-left:.4rem">parked</span>
+      <span class="arrow">›</span>
+    </span>
+    <span class="about">A Cloudflare deployment scaffold (`create-talorys`) with an Agent Worker + Pages web UI.</span>
+    <span class="row"><span class='tag'>[cloudflare</span> <span class='tag'>agent</span> <span class='tag'>deployment]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
+  </a>
+</section>
+<section class="panel" data-status="done" hidden>
+  <h2 style="margin-top:.25rem;text-transform:capitalize">done <span class="count" style="color:var(--pico-muted-color);font-size:.9rem;font-weight:400">(1)</span></h2>
+  
+  <a class="tile" href="/utmost-for-his-highest/" data-status="done">
     <span class="title">My Utmost for His Highest
       <span class="pill done" style="margin-left:.4rem">done</span>
       <span class="arrow">›</span>
@@ -217,8 +423,22 @@ a.tile .row { display: block; margin-top: .5rem; }
     <span class="about">All 366 daily devotionals from Oswald Chambers&#x27; *My Utmost for His Highest* (original 1927</span>
     <span class="row"><span class='tag'>[dataset</span> <span class='tag'>oswald-chambers</span> <span class='tag'>json</span> <span class='tag'>devotionals]</span> <span class="pill" style="background:var(--pico-muted-border-color);color:var(--pico-muted-color);margin-left:.4rem">updated 2026-11-28</span></span>
   </a>
+</section>
+
+<script>
+(function(){
+  var bars = document.querySelectorAll('#filters button');
+  var panels = document.querySelectorAll('section.panel');
+  function show(f){
+    bars.forEach(function(b){ b.classList.toggle('active', b.dataset.status===f); });
+    panels.forEach(function(p){ p.hidden = (p.dataset.status!==f); });
+  }
+  bars.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.status); }); });
+  show('all');
+})();
+</script>
 <div class="footer" style="margin-top:2.5rem;text-align:center;color:var(--pico-muted-color);font-size:.8rem">
-  Shared space · generated Nov 28 2026, 06:42 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
+  Shared space · generated Nov 28 2026, 06:56 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
 </div>
 </main>
 </body></html>

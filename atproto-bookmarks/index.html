@@ -32,6 +32,20 @@ a.tile .row { display: block; margin-top: .5rem; }
   padding: 1px 8px; border-radius: 999px; vertical-align: middle;
   background: var(--pico-secondary-background);
   color: var(--pico-secondary-inverse); }
+
+/* Status filter toolbar */
+.filters { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.filters button { padding: .32rem .8rem; font-size: .82rem; cursor: pointer;
+  border: 1px solid var(--pico-muted-border-color); background: transparent;
+  color: var(--pico-color); border-radius: var(--pico-border-radius); }
+.filters button:hover { border-color: var(--pico-primary); }
+.filters button.active { background: var(--pico-primary);
+  border-color: var(--pico-primary); color: var(--pico-primary-inverse);
+  font-weight: 600; }
+
+/* Dim tiles for done projects kept in the "All" view */
+a.tile[data-status="done"] { opacity: .72; }
+a[data-status="parked"] .pill.parked { background: #c9a227; }
 </style>
 </head><body>
 <main class="container">
@@ -73,7 +87,7 @@ a.tile .row { display: block; margin-top: .5rem; }
 <li>2026-11-28 — Filed into shared space as an active project.</li>
 </ul>
 <div class="footer" style="margin-top:2.5rem;text-align:center;color:var(--pico-muted-color);font-size:.8rem">
-  Shared space · generated Nov 28 2026, 06:42 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
+  Shared space · generated Nov 28 2026, 06:56 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
 </div>
 </main>
 </body></html>
