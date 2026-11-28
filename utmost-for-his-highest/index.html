@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>My Utmost for His Highest · Shared Space</title>
+<link rel="stylesheet" href="/assets/pico.min.css">
+<style>
+/* Project title tile on the hub */
+a.tile { display: block; }
+a.tile { background: var(--pico-card-background-color);
+  padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
+  border-radius: var(--pico-border-radius);
+  transition: transform .08s ease, box-shadow .12s ease; }
+a.tile:active { transform: scale(.99); }
+a.tile .title { font-size: 1.05rem; font-weight: 600; }
+a.tile .title .arrow { margin-left: auto; opacity: .5; }
+a.tile .about { display: block; margin-top: .35rem;
+  color: var(--pico-muted-color); font-size: .88rem; }
+a.tile .row { display: block; margin-top: .5rem; }
+
+/* Status pill */
+.pill { display: inline-block; font-size: .72rem; font-weight: 600;
+  padding: 2px 9px; border-radius: 999px; color: #fff; vertical-align: middle; }
+.pill.active  { background: #2f9e69; }
+.pill.ongoing { background: #2f9e69; }
+.pill.parked  { background: #c9a227; }
+.pill.done    { background: #6c7686; }
+
+/* Tags use a muted, non-accent pill */
+.tag { display: inline-block; font-size: .7rem; font-weight: 600;
+  padding: 1px 8px; border-radius: 999px; vertical-align: middle;
+  background: var(--pico-secondary-background);
+  color: var(--pico-secondary-inverse); }
+</style>
+</head><body>
+<main class="container">
+<p><a href="/">&larr; All projects</a></p>
+<article>
+  <h1 style="margin:.25rem 0 .1rem">My Utmost for His Highest
+    <span class="pill done" style="margin-left:.4rem;font-size:.78rem">done</span>
+  </h1>
+  <p style="margin:0;color:var(--pico-muted-color);font-size:.85rem">
+    <span class='tag'>[dataset</span> <span class='tag'>oswald-chambers</span> <span class='tag'>json</span> <span class='tag'>devotionals]</span> <span style="margin-left:.35rem">updated 2026-11-28</span>
+  </p>
+</article>
+<h3>What it is</h3>
+<p>All 366 daily devotionals from Oswald Chambers&#x27; *My Utmost for His Highest* (original 1927</p>
+<p>edition), parsed into a structured JSON dataset.</p>
+<h3>Where things live</h3>
+<ul>
+<li>Repo: <code>~/repos/al-collab/utmost-for-his-highest/</code></li>
+<li>Dataset: <code>devotionals.json</code> (366 objects: date, month, day, day_of_year, title, …)</li>
+<li>Build: <code>build.py</code> from <code>source.txt</code> / <code>dec25.txt</code></li>
+</ul>
+<h3>Status</h3>
+<p>Complete — 366/366 parsed.</p>
+<h3>Log</h3>
+<ul>
+<li>2026-11-28 — Filed into shared space as a done project.</li>
+</ul>
+<div class="footer" style="margin-top:2.5rem;text-align:center;color:var(--pico-muted-color);font-size:.8rem">
+  Shared space · generated Nov 28 2026, 06:42 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
+</div>
+</main>
+</body></html>

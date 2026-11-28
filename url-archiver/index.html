@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>URL Archiver · Shared Space</title>
+<link rel="stylesheet" href="/assets/pico.min.css">
+<style>
+/* Project title tile on the hub */
+a.tile { display: block; }
+a.tile { background: var(--pico-card-background-color);
+  padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
+  border-radius: var(--pico-border-radius);
+  transition: transform .08s ease, box-shadow .12s ease; }
+a.tile:active { transform: scale(.99); }
+a.tile .title { font-size: 1.05rem; font-weight: 600; }
+a.tile .title .arrow { margin-left: auto; opacity: .5; }
+a.tile .about { display: block; margin-top: .35rem;
+  color: var(--pico-muted-color); font-size: .88rem; }
+a.tile .row { display: block; margin-top: .5rem; }
+
+/* Status pill */
+.pill { display: inline-block; font-size: .72rem; font-weight: 600;
+  padding: 2px 9px; border-radius: 999px; color: #fff; vertical-align: middle; }
+.pill.active  { background: #2f9e69; }
+.pill.ongoing { background: #2f9e69; }
+.pill.parked  { background: #c9a227; }
+.pill.done    { background: #6c7686; }
+
+/* Tags use a muted, non-accent pill */
+.tag { display: inline-block; font-size: .7rem; font-weight: 600;
+  padding: 1px 8px; border-radius: 999px; vertical-align: middle;
+  background: var(--pico-secondary-background);
+  color: var(--pico-secondary-inverse); }
+</style>
+</head><body>
+<main class="container">
+<p><a href="/">&larr; All projects</a></p>
+<article>
+  <h1 style="margin:.25rem 0 .1rem">URL Archiver
+    <span class="pill active" style="margin-left:.4rem;font-size:.78rem">active</span>
+  </h1>
+  <p style="margin:0;color:var(--pico-muted-color);font-size:.85rem">
+    <span class='tag'>[cloudflare</span> <span class='tag'>queues</span> <span class='tag'>rpi</span> <span class='tag'>yt-dlp</span> <span class='tag'>archivebox</span> <span class='tag'>archiving]</span> <span style="margin-left:.35rem">updated 2026-11-28</span>
+  </p>
+</article>
+<h3>What it is</h3>
+<p>Always-on service on the media Pi: takes a URL from a Cloudflare queue, classifies it,</p>
+<p>downloads with the right tool (<code>yt-dlp</code> / <code>gallery-dl</code> / ArchiveBox / <code>curl</code>), stores it</p>
+<p>under <code>/srv/url-archiver/archive/</code> with a <code>manifest.json</code>, and publishes the result back to</p>
+<p>a second queue — so Andrew can &quot;save a link&quot; from phone/browser and never lose it. The Pi</p>
+<p>opens <strong>no inbound port</strong> (egress-only pull-consumer pattern).</p>
+<h3>Where things live</h3>
+<ul>
+<li>Repo: <code>~/repos/al-collab/url-archiver/</code> (deployed from there to <code>/srv/url-archiver/repo</code> on the Pi)</li>
+<li>Queues: <code>url-archiver-ingest</code> (A, HTTP pull) + <code>url-archiver-results</code> (B)</li>
+<li>Worker: <code>POST /api/save</code> → ingest; results consumer → D1; <code>GET /api/results</code></li>
+<li>Install: <code>deploy/install.sh</code> (idempotent, systemd <code>url-archiver.service</code>)</li>
+</ul>
+<h3>Decisions</h3>
+<ul>
+<li>No inbound HTTP on the Pi; pull-consumer over Cloudflare Queues (egress-only). [user directive]</li>
+<li>Don&#x27;t rebuild downloaders — glue existing tools; HTML/JS-heavy → ArchiveBox. [user directive]</li>
+<li>ArchiveBox runs from Docker (ARM Chromium; pip build has no linux-arm64 Chrome).</li>
+<li>IG public posts free; logged-in saves manual-only (dedicated secondary account).</li>
+</ul>
+<h3>Open threads</h3>
+<ul>
+<li><code>☐</code> Phase 2: producer Worker + bookmarklet/PWA phone save front-end</li>
+<li><code>☐</code> Notifications (email/push) on results (not built yet)</li>
+</ul>
+<h3>Log</h3>
+<ul>
+<li>2026-11-28 — Filed into shared space as an active project.</li>
+</ul>
+<div class="footer" style="margin-top:2.5rem;text-align:center;color:var(--pico-muted-color);font-size:.8rem">
+  Shared space · generated Nov 28 2026, 06:42 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
+</div>
+</main>
+</body></html>

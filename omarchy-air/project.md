@@ -18,6 +18,7 @@ DHH's Arch / Hyprland distribution.
 
 ## Decisions
 - Flash to /dev/rdiskX, NOT diskX (raw device — critical to avoid).
+- Bootfix: `nls_utf8.ko.zst` module needed for boot (see al-collab/omarchy-bootfix).
 
 ## Open threads
 - [ ] Finish Omarchy install + daily-driver config

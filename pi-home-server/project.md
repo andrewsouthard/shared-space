@@ -18,6 +18,7 @@ backs his day-to-day. The hub itself is served from here.
 - Home Assistant: docker on the Pi
 - Tailscale: node rex.tail2c7adb.ts.net / 100.70.141.76
 - Backups: daily hermes-config commit (5am); weekly sessions DB + ~/records → R2
+- DR plan doc: `~/repos/al-collab/hermes-agent-backup-plan.md`
 
 ## Open threads
 - [ ] Keep services patched + healthy (hermes-webui, Jellyfin, HA)
