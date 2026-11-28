@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GE Cafe Range Fault · Shared Space</title>
+<link rel="stylesheet" href="/assets/pico.min.css">
+<style>
+/* Project title tile on the hub */
+a.tile { display: block; }
+a.tile { background: var(--pico-card-background-color);
+  padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
+  border-radius: var(--pico-border-radius);
+  transition: transform .08s ease, box-shadow .12s ease; }
+a.tile:active { transform: scale(.99); }
+a.tile .title { font-size: 1.05rem; font-weight: 600; }
+a.tile .title .arrow { margin-left: auto; opacity: .5; }
+a.tile .about { display: block; margin-top: .35rem;
+  color: var(--pico-muted-color); font-size: .88rem; }
+a.tile .row { display: block; margin-top: .5rem; }
+
+/* Status pill */
+.pill { display: inline-block; font-size: .72rem; font-weight: 600;
+  padding: 2px 9px; border-radius: 999px; color: #fff; vertical-align: middle; }
+.pill.active  { background: #2f9e69; }
+.pill.ongoing { background: #2f9e69; }
+.pill.parked  { background: #c9a227; }
+.pill.done    { background: #6c7686; }
+
+/* Tags use a muted, non-accent pill */
+.tag { display: inline-block; font-size: .7rem; font-weight: 600;
+  padding: 1px 8px; border-radius: 999px; vertical-align: middle;
+  background: var(--pico-secondary-background);
+  color: var(--pico-secondary-inverse); }
+</style>
+</head><body>
+<main class="container">
+<p><a href="/">&larr; All projects</a></p>
+<article>
+  <h1 style="margin:.25rem 0 .1rem">GE Cafe Range Fault
+    <span class="pill ongoing" style="margin-left:.4rem;font-size:.78rem">ongoing</span>
+  </h1>
+  <p style="margin:0;color:var(--pico-muted-color);font-size:.85rem">
+    <span class='tag'>[appliance</span> <span class='tag'>GE</span> <span class='tag'>diagnosis]</span> <span style="margin-left:.35rem">updated 2026-11-28</span>
+  </p>
+</article>
+<h3>What it is</h3>
+<p>Diagnosing a recurring intermittent fault on Andrew&#x27;s GE Cafe induction range</p>
+<p>(front-control slide-in): cooktop and oven fail together about 1-in-10 times,</p>
+<p>with no error code shown. Ongoing — not yet resolved.</p>
+<h3>Where things live</h3>
+<ul>
+<li>Model: GE Cafe CHS9xx induction</li>
+<li>Repo / notes: ~/repos/shared-space/ge-cafe-range/project.md</li>
+</ul>
+<h3>Decisions</h3>
+<ul>
+<li>Generator board already replaced (no fix).</li>
+<li>50A receptacle already replaced (no fix).</li>
+</ul>
+<h3>Open threads</h3>
+<ul>
+<li><code>☐</code> Suspect WB17T10011 terminal block — inspect/replace next</li>
+<li><code>☐</code> Reproduce failure on demand to narrow the failing assembly</li>
+</ul>
+<h3>Log</h3>
+<ul>
+<li>2026-11-28 — Filed into shared space as an ongoing project (recurring thread).</li>
+</ul>
+<div class="footer" style="margin-top:2.5rem;text-align:center;color:var(--pico-muted-color);font-size:.8rem">
+  Shared space · generated Nov 28 2026, 06:41 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
+</div>
+</main>
+</body></html>

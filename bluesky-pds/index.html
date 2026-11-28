@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Bluesky PDS · Shared Space</title>
+<link rel="stylesheet" href="/assets/pico.min.css">
+<style>
+/* Project title tile on the hub */
+a.tile { display: block; }
+a.tile { background: var(--pico-card-background-color);
+  padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
+  border-radius: var(--pico-border-radius);
+  transition: transform .08s ease, box-shadow .12s ease; }
+a.tile:active { transform: scale(.99); }
+a.tile .title { font-size: 1.05rem; font-weight: 600; }
+a.tile .title .arrow { margin-left: auto; opacity: .5; }
+a.tile .about { display: block; margin-top: .35rem;
+  color: var(--pico-muted-color); font-size: .88rem; }
+a.tile .row { display: block; margin-top: .5rem; }
+
+/* Status pill */
+.pill { display: inline-block; font-size: .72rem; font-weight: 600;
+  padding: 2px 9px; border-radius: 999px; color: #fff; vertical-align: middle; }
+.pill.active  { background: #2f9e69; }
+.pill.ongoing { background: #2f9e69; }
+.pill.parked  { background: #c9a227; }
+.pill.done    { background: #6c7686; }
+
+/* Tags use a muted, non-accent pill */
+.tag { display: inline-block; font-size: .7rem; font-weight: 600;
+  padding: 1px 8px; border-radius: 999px; vertical-align: middle;
+  background: var(--pico-secondary-background);
+  color: var(--pico-secondary-inverse); }
+</style>
+</head><body>
+<main class="container">
+<p><a href="/">&larr; All projects</a></p>
+<article>
+  <h1 style="margin:.25rem 0 .1rem">Bluesky PDS
+    <span class="pill active" style="margin-left:.4rem;font-size:.78rem">active</span>
+  </h1>
+  <p style="margin:0;color:var(--pico-muted-color);font-size:.85rem">
+    <span class='tag'>[bluesky</span> <span class='tag'>atproto</span> <span class='tag'>pds</span> <span class='tag'>fediverse]</span> <span style="margin-left:.35rem">updated 2026-11-28</span>
+  </p>
+</article>
+<h3>What it is</h3>
+<p>Andrew&#x27;s self-hosted Bluesky Personal Data Server. Runs Cirrus PDS at</p>
+<p>pds.andrewsouthard.com.</p>
+<h3>Where things live</h3>
+<ul>
+<li>PDS: pds.andrewsouthard.com</li>
+<li>Credentials: ~/.hermes/secrets/pds-admin</li>
+<li>Cloudflare token: WRITE (skill cloudflare-dns, scripts/wcf.py)</li>
+<li>Skill: atproto-development</li>
+</ul>
+<h3>Decisions</h3>
+<ul>
+<li>Never delete PDS records without asking first.</li>
+</ul>
+<h3>Log</h3>
+<ul>
+<li>2026-11-28 — Filed into shared space as an active project.</li>
+</ul>
+<div class="footer" style="margin-top:2.5rem;text-align:center;color:var(--pico-muted-color);font-size:.8rem">
+  Shared space · generated Nov 28 2026, 06:41 AM · <a href="https://github.com/andrewsouthard/shared-space">repo</a>
+</div>
+</main>
+</body></html>
