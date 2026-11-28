@@ -93,11 +93,12 @@ def parse_manifest(path):
     return meta, body
 
 def inline(text):
-    """Escape then apply inline md: `code`, **bold**, checkbox glyphs."""
+    """Escape then apply inline md: `code`, **bold**, *italic*, checkbox glyphs."""
     s = html.escape(text)
     s = s.replace("[ ]", "<code>☐</code>").replace("[x]", "☑").replace("[X]", "☑")
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
     return s
 
 def md_to_html(text, skip_first_h1=False):
@@ -208,7 +209,7 @@ def main():
         tiles_html = []
         for s in these:
             taghtml = "".join(f"<span class='tag'>{html.escape(t)}</span> " for t in s["tags"])
-            about = html.escape(about_line(s["body_text"]))
+            about = inline(about_line(s["body_text"]))
             tiles_html.append(f"""
   <a class="tile" href="/{s['slug']}/" data-status="{html.escape(s['status'])}">
     <span class="title">{html.escape(s['name'])}
@@ -266,7 +267,7 @@ def main():
     all_tiles = []
     for s in spaces:
         taghtml = "".join(f"<span class='tag'>{html.escape(t)}</span> " for t in s["tags"])
-        about = html.escape(about_line(s["body_text"]))
+        about = inline(about_line(s["body_text"]))
         all_tiles.append(f"""
   <a class="tile" href="/{s['slug']}/" data-status="{html.escape(s['status'])}">
     <span class="title">{html.escape(s['name'])}
